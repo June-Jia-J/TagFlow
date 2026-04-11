@@ -1,19 +1,20 @@
+import { useEffect } from 'react'
 import { CanvasArea } from './components/canvas/CanvasArea'
 import { EditorLayout } from './components/layout/EditorLayout'
 import { PropertiesPanel } from './components/panels/PropertiesPanel'
 import { Toolbar } from './components/toolbar/Toolbar'
-import { CanvasProvider } from './context/CanvasContext'
+import { initializeEditorStore } from './store'
 
 function App() {
+  useEffect(() => {
+    const cleanup = initializeEditorStore()
+    return cleanup
+  }, [])
+
   return (
-    <CanvasProvider>
-      <EditorLayout
-        header={<Toolbar />}
-        sidebar={<PropertiesPanel />}
-      >
-        <CanvasArea />
-      </EditorLayout>
-    </CanvasProvider>
+    <EditorLayout header={<Toolbar />} sidebar={<PropertiesPanel />}>
+      <CanvasArea />
+    </EditorLayout>
   )
 }
 
